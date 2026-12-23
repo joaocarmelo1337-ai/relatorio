@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist da obra</title>
+<meta name="claude:search" content="Checklist de obra para marcar tarefas tocando em cada item. Mostra quantos faltam, com uma barra de progresso amarela e um botão para desmarcar tudo.">
+<style>
+:root{--bg:#F5C400;--ink:#1A1600;--card:#FFF4BF}
+@media (prefers-color-scheme:dark){:root{--bg:#201C08;--ink:#FFEBA6;--card:#332D10}}
+:root[data-theme="light"]{--bg:#F5C400;--ink:#1A1600;--card:#FFF4BF}
+:root[data-theme="dark"]{--bg:#201C08;--ink:#FFEBA6;--card:#332D10}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 ui-rounded,system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:24px 16px 40px}
+h1{margin:0;font-size:30px}
+#left{margin:4px 0 10px}
+progress{width:100%;height:14px;accent-color:var(--ink)}
+ul{list-style:none;margin:16px 0;padding:0}
+label{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:14px;margin-bottom:8px;cursor:pointer}
+input{width:26px;height:26px;flex:none;accent-color:var(--ink)}
+b{display:block}
+small{display:block;font-size:14px}
+input:checked+span{text-decoration:line-through;opacity:.65}
+button{width:100%;min-height:44px;border:2px solid var(--ink);border-radius:14px;background:none;color:inherit;font:inherit;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Checklist da obra</h1>
+<p id="left"></p>
+<progress id="bar" value="0" max="9" aria-label="Itens feitos"></progress>
+<ul id="list"></ul>
+<button type="button" id="reset">Desmarcar tudo</button>
+</main>
+<script>
+const items=[
+["d24h","6h: medir o concreto","Volume"],
+["d24a","7h: pedir o concreto",""],
+["d24i","Base compactada",""],
+["d24b","Fazer a forma e concretar","Calçada de concreto"],
+["d24c","Cortar a calçada","Executada hoje e ontem"],
+["d24d","Travar melhor as formas","Para não embarrigar"],
+["d24e","Definir o canteiro","Onde tem a árvore"],
+["d24f","Molhar a calçada","Antes de concretar"],
+["d24g","12:30: avisar o Vicente","Para ir molhar"]];
+const KEY="obra-feitos";
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const list=document.getElementById("list");
+function count(){
+  const n=items.filter(i=>done[i[0]]).length,f=items.length-n;
+  document.getElementById("bar").value=n;
+  document.getElementById("left").textContent=f===0?"Tudo feito":f===1?"Falta 1 item":"Faltam "+f+" itens";
+  try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+}
+function draw(){
+  list.textContent="";
+  for(const [id,title,note] of items){
+    const li=document.createElement("li"),l=document.createElement("label"),c=document.createElement("input"),s=document.createElement("span"),b=document.createElement("b"),m=document.createElement("small");
+    c.type="checkbox";c.id=id;c.checked=!!done[id];
+    c.onchange=()=>{done[id]=c.checked;count()};
+    b.textContent=title;m.textContent=note;s.append(b,m);l.append(c,s);li.append(l);list.append(li);
+  }
+  count();
+}
+document.getElementById("reset").onclick=()=>{done={};draw()};
+draw();
+</script>
+</body>
+</html>

@@ -1,5 +1,7 @@
-{"at":"2026-12-23T05:08:29Z","items":[
+{"at":"2026-12-23T05:10:19Z","items":[
+{"id":"d24h","t":"6h medir concreto","k":"Volume"},
 {"id":"d24a","t":"7h pedir concreto","k":"Cedo"},
+{"id":"d24i","t":"Base compactada","k":"Antes"},
 {"id":"d24b","t":"Forma e concretar","k":"Calçada"},
 {"id":"d24c","t":"Cortar calçada","k":"Hj/ontem"},
 {"id":"d24d","t":"Travar as formas","k":"Sem barriga"},

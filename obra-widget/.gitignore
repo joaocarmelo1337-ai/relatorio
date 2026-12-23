@@ -1,0 +1,8 @@
+# arquivos gerados pela verificação do widget
+*
+!.gitignore
+!widget.js
+!widget.json
+!data.json
+!kept/
+kept/*
